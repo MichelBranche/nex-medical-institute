@@ -2,6 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, CalendarDays, Layers3, Stethoscope, UsersRound } from "lucide-react";
 import { SiteHeader, SiteFooter } from "@/components/site-shell";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: { absolute: "NEX Medical Institute | Salute, prevenzione e benessere" }, description: "Un centro medico polispecialistico dimostrativo, con aree specialistiche, prevenzione e diagnostica in un percorso attento alla persona.", alternates: { canonical: "/" } };
 
 const departments = [
   { title: "Odontoiatria", text: "Salute orale, estetica e riabilitazione dentale.", image: "/images/02-specializzazioni/01-odontoiatria/dental-anatomy.webp", icon: "tooth" },
@@ -30,20 +33,20 @@ export default function Home() {
     <section className="hero">
       <div className="hero-copy">
         <Eyebrow>Clinica polispecialistica</Eyebrow>
-        <h1>Salute, prevenzione<br/>e benessere,<br/>in un unico centro.</h1>
+        <h1>La salute merita<br/>attenzione,<br/>ogni giorno.</h1>
         <p>Un centro medico polispecialistico che unisce competenze, tecnologie avanzate e un approccio personalizzato alla cura della persona.</p>
-        <div className="hero-actions"><Button>Prenota una visita</Button><Button href="/clinica" secondary>Scopri la struttura</Button></div>
+        <div className="hero-actions"><Button>Prenota una visita</Button><Button href="/la-clinica" secondary>Scopri la struttura</Button></div>
       </div>
       <div className="hero-image">
-        <Image src="/images/01-ambienti/01-reception/reception-main.webp" alt="Reception di NEX Medical Institute" fill priority sizes="(max-width: 800px) 100vw, 58vw" />
+        <Image src="/images/01-Ambienti/01-reception/reception-main.webp" alt="Reception dimostrativa di NEX Medical Institute" fill priority sizes="(max-width: 800px) 100vw, 58vw" />
       </div>
     </section>
 
     <section className="proof-strip" aria-label="I nostri punti di forza">
-      <div><Stethoscope/><p><strong>Oltre 20</strong><span>specializzazioni</span></p></div>
+      <div><Stethoscope/><p><strong>5 aree</strong><span>specialistiche</span></p></div>
       <div><Layers3/><p><strong>Diagnostica</strong><span>avanzata</span></p></div>
       <div><UsersRound/><p><strong>Équipe</strong><span>multidisciplinare</span></p></div>
-      <div><CalendarDays/><p><strong>Tempi di attesa</strong><span>ridotti</span></p></div>
+      <div><CalendarDays/><p><strong>Percorsi</strong><span>coordinati</span></p></div>
     </section>
 
     <section className="section departments">
@@ -56,7 +59,7 @@ export default function Home() {
 
     <section className="approach section">
       <div className="approach-photo"><Image src="/images/05-equipe-medica/01-cardiologia/marco-rinaldi.webp" alt="Un professionista dell'équipe NEX" fill sizes="(max-width: 800px) 100vw, 38vw"/></div>
-      <div className="approach-copy"><Eyebrow>Il nostro approccio</Eyebrow><h2>Una visione integrata<br/>della salute</h2><p>Mettiamo la persona al centro, con percorsi di cura coordinati, tecnologie di ultima generazione e un’équipe di specialisti che lavora in sinergia.</p><Button href="/clinica">Scopri il nostro approccio</Button></div>
+      <div className="approach-copy"><Eyebrow>Il nostro approccio</Eyebrow><h2>Una visione integrata<br/>della salute</h2><p>Mettiamo la persona al centro, con percorsi di cura coordinati e un’équipe di specialisti che lavora in sinergia.</p><Button href="/la-clinica">Scopri il nostro approccio</Button></div>
       <ul className="approach-list"><li>Percorsi personalizzati</li><li>Continuità di cura</li><li>Tecnologie d’avanguardia</li><li>Équipe coordinata</li></ul>
     </section>
 

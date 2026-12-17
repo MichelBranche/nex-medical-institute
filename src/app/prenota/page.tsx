@@ -1,5 +1,10 @@
-"use client";
-import Link from "next/link";
-import {useState} from "react";
-const specialties=["Odontoiatria","Cardiologia","Ortopedia","Dermatologia","Psicologia"];
-export default function Page(){const [sent,setSent]=useState(false);return <main className="booking-page"><Link href="/" className="back-link">← NEX Medical Institute</Link><span className="eyebrow">Prenotazioni</span><h1>Prenota il tuo<br/>appuntamento.</h1><p className="lead">Questa è una richiesta dimostrativa: non inserire dati sanitari o informazioni personali reali.</p>{sent?<div className="success-panel"><h2>Richiesta dimostrativa completata.</h2><p>Il flusso di prenotazione è una simulazione e non è stata inviata alcuna comunicazione.</p><Link className="button" href="/">Torna alla homepage</Link></div>:<form className="booking-form" onSubmit={e=>{e.preventDefault();setSent(true)}}><label>Specializzazione<select required defaultValue=""><option value="" disabled>Seleziona un’area</option>{specialties.map(x=><option key={x}>{x}</option>)}</select></label><label>Tipologia di visita<select required defaultValue=""><option value="" disabled>Seleziona</option><option>Prima visita</option><option>Visita di controllo</option></select></label><label>Data preferita<input type="date" required/></label><button className="button" type="submit">Continua la richiesta ↗</button></form>}</main>}
+import { BookingForm } from "@/components/demo-forms";
+import { PageFrame } from "@/components/site-shell";
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "Prenota una visita", description: "Prova il flusso dimostrativo di richiesta appuntamento NEX. Nessuna informazione viene inviata o salvata.", alternates: { canonical: "/prenota" } };
+
+export default async function BookingPage({ searchParams }: { searchParams: Promise<{ area?: string }> }) {
+  const { area = "" } = await searchParams;
+  const preferredArea = ["odontoiatria", "cardiologia", "ortopedia", "dermatologia", "psicologia"].includes(area) ? area[0].toUpperCase() + area.slice(1) : "";
+  return <PageFrame eyebrow="Prenotazioni" title={<>Un primo passo,<br/>con semplicità.</>} lead="Scegli un’area e indicaci come ricontattarti. Questa esperienza è una simulazione e non gestisce appuntamenti reali."><div className="booking-layout"><BookingForm preferredArea={preferredArea}/><aside className="booking-aside"><span className="eyebrow">Prima di iniziare</span><h2>Una simulazione, pensata con cura.</h2><p>Non inserire dati personali reali né informazioni relative alla salute. I campi sono utilizzati solo per mostrarti il flusso e non vengono trasmessi o salvati.</p><span className="aside-rule"/><p>Se stai cercando assistenza medica, rivolgiti a un servizio sanitario operativo.</p></aside></div></PageFrame>;
+}
