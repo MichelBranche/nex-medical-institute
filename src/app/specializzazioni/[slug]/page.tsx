@@ -1,0 +1,12 @@
+import Link from "next/link";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+const data:Record<string,{title:string;intro:string;image:string;room?:string}>={
+odontoiatria:{title:"Odontoiatria",intro:"Prevenzione, diagnosi e trattamenti per la salute orale, con percorsi costruiti sulle esigenze di ogni persona.",image:"/images/02-specializzazioni/01-odontoiatria/dental-anatomy.webp",room:"/images/06-ambulatori/01-odontoiatria/dental-room.webp"},
+cardiologia:{title:"Cardiologia",intro:"Un approccio completo alla salute cardiovascolare, dalla prevenzione alla valutazione specialistica.",image:"/images/02-specializzazioni/02-cardiologia/heart-anatomy.webp",room:"/images/06-ambulatori/02-cardiologia/cardiology-room.webp"},
+ortopedia:{title:"Ortopedia",intro:"Valutazione e cura delle condizioni dell’apparato muscolo-scheletrico, con attenzione al recupero funzionale.",image:"/images/02-specializzazioni/03-ortopedia/spine-anatomy.webp"},
+dermatologia:{title:"Dermatologia",intro:"Visite e percorsi dedicati alla prevenzione, alla diagnosi e alla salute della pelle.",image:"/images/02-specializzazioni/04-dermatologia/skin-texture.webp",room:"/images/06-ambulatori/03-dermatologia/dermatology-room.webp"},
+psicologia:{title:"Psicologia",intro:"Uno spazio di ascolto e percorsi di supporto psicologico in un ambiente riservato e accogliente.",image:"/images/02-specializzazioni/05-psicologia/psychology-care.webp",room:"/images/06-ambulatori/07-psicologia/psychology-room.webp"}
+};
+export function generateStaticParams(){return Object.keys(data).map(slug=>({slug}));}
+export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const item=data[slug];if(!item)notFound();return <main className="detail-page"><Link href="/specializzazioni" className="back-link">← Tutte le specializzazioni</Link><div className="detail-hero"><div><span className="eyebrow">NEX · Area specialistica</span><h1>{item.title}</h1><p>{item.intro}</p><Link className="button" href="/prenota">Richiedi un appuntamento ↗</Link></div><div className="detail-image"><Image src={item.image} alt="" fill sizes="50vw"/></div></div>{item.room&&<section className="detail-room"><div><span className="eyebrow">I nostri ambienti</span><h2>Spazi pensati<br/>per la cura.</h2></div><Image src={item.room} alt={`Ambiente dedicato a ${item.title}`} fill sizes="60vw"/></section>}</main>}
