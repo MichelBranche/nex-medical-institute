@@ -1,3 +1,64 @@
-import Link from "next/link";import {ArrowUpRight,Clock3,MapPin,Phone,Mail} from "lucide-react";import {PageFrame} from "@/components/site-shell";import {ContactForm} from "@/components/demo-forms";import type {Metadata} from "next";
-export const metadata:Metadata={title:"Contatti",description:"Informazioni e recapiti dimostrativi di NEX Medical Institute.",alternates:{canonical:"/contatti"}};
-export default function Contatti(){return <PageFrame eyebrow="Siamo qui per te" title={<>Parliamone.<br/>Siamo a tua disposizione.</>} lead="Per informazioni sui servizi, sulle specializzazioni o per orientarti nella scelta del percorso più adatto."><div className="contact-layout"><div className="contact-card"><span className="eyebrow">Contatti dimostrativi</span><h2>Come possiamo aiutarti?</h2><a href="tel:+390212345678"><Phone/>+39 02 1234 5678</a><a href="mailto:info@nexmedical.it"><Mail/>info@nexmedical.it</a><div className="contact-separator"/><span><MapPin/>Milano, Italia<br/>Località esemplificativa</span><span><Clock3/>Lun – Ven · 08:00 – 19:00<br/>Sab · 08:30 – 13:00</span><p className="disclaimer">Recapiti, località e orari sono dati esemplificativi: NEX non identifica una struttura sanitaria operativa.</p><a className="text-link" href="https://www.google.com/maps/search/?api=1&query=Milano%2C+Italia" target="_blank" rel="noreferrer">Apri la mappa di Milano <ArrowUpRight size={16}/></a></div><div className="map-placeholder"><span className="map-pin"><MapPin/></span><b>NEX Medical Institute</b><small>Milano · Italia</small><span className="map-caption">Posizione dimostrativa · nessun indirizzo reale</span></div></div><div className="contact-form-wrap"><ContactForm/></div><section className="note-panel"><span className="eyebrow">Il prossimo passo</span><h2>Vuoi esplorare il flusso di prenotazione?</h2><p>La simulazione mostra come potrebbe funzionare una richiesta, senza invii o appuntamenti reali.</p><Link className="button" href="/prenota">Vai alla prenotazione <ArrowUpRight size={17}/></Link></section></PageFrame>}
+import { Clock3, Mail, MapPin, Phone } from "lucide-react";
+import { ContactForm } from "@/components/demo-forms";
+import { PageFrame } from "@/components/page-frame";
+import { SecondaryButton } from "@/components/secondary-button";
+import { contacts, crumb, pages, ui } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata({
+  title: "Contatti",
+  description: pages.contatti.seo,
+  path: "/contatti",
+});
+
+export default async function ContattiPage({ searchParams }: { searchParams: Promise<{ esito?: string }> }) {
+  const params = await searchParams;
+
+  return (
+    <PageFrame eyebrow={pages.contatti.eyebrow} title={pages.contatti.title} lede={pages.contatti.lede} crumbs={crumb({ label: "Contatti" })}>
+      <div className="page-sections">
+        <div className="contact-grid">
+          <div className="info-card">
+            <p className="kicker">{ui.demoBadge}</p>
+            <div className="info-list">
+              <a href={contacts.phoneHref}>
+                <Phone aria-hidden="true" size={18} />
+                <span>{contacts.phoneDisplay}</span>
+              </a>
+              <a href={contacts.emailHref}>
+                <Mail aria-hidden="true" size={18} />
+                <span>{contacts.email}</span>
+              </a>
+              <div>
+                <MapPin aria-hidden="true" size={18} />
+                <span>
+                  {contacts.address}
+                  <small>{contacts.addressNote}</small>
+                </span>
+              </div>
+              <div>
+                <Clock3 aria-hidden="true" size={18} />
+                <span>
+                  {contacts.hours.map((slot) => (
+                    <small key={slot.label}>
+                      {slot.label}: {slot.value}
+                    </small>
+                  ))}
+                  <small>{contacts.hoursNote}</small>
+                </span>
+              </div>
+            </div>
+            <SecondaryButton href="#indicazioni">{ui.directions}</SecondaryButton>
+          </div>
+          <div className="map-panel" id="indicazioni">
+            <p className="kicker">{ui.directions}</p>
+            <h2>{pages.contatti.directionsTitle}</h2>
+            <p>{pages.contatti.directions}</p>
+            <p className="demo-flag">{contacts.address}</p>
+          </div>
+        </div>
+        <ContactForm blocked={params.esito === "solo-browser"} />
+      </div>
+    </PageFrame>
+  );
+}

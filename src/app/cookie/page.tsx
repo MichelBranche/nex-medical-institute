@@ -1,1 +1,8 @@
-import {PageFrame} from "@/components/site-shell";import type{Metadata}from"next";export const metadata:Metadata={title:"Cookie",description:"Nota dimostrativa sui cookie e gli strumenti di questo prototipo.",alternates:{canonical:"/cookie"}};export default function Cookie(){return <PageFrame eyebrow="Informazioni legali" title="Cookie policy." lead="Informazioni sull’utilizzo dei cookie in questa demo."><div className="legal-copy"><h2>Esperienza dimostrativa</h2><p>Questa implementazione non integra strumenti pubblicitari, analytics o profilazione. Prima di un utilizzo operativo occorrerà verificare il comportamento effettivo dei componenti, degli script e degli strumenti di terze parti eventualmente aggiunti. Questa nota è un segnaposto informativo e non sostituisce una cookie policy completa.</p></div></PageFrame>}
+import { LegalPage, legalMetadata } from "@/components/legal-page";
+import { legal, pages } from "@/content/site";
+
+export const metadata = legalMetadata("/cookie", "Cookie", pages.cookie.seo);
+
+export default function CookiePage() {
+  return <LegalPage kind="cookie" sections={legal.cookie} title="Cookie" />;
+}

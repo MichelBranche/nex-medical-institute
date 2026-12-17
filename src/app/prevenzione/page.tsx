@@ -1,5 +1,43 @@
-import Image from "next/image";import Link from "next/link";import {ArrowUpRight} from "lucide-react";import {PageFrame} from "@/components/site-shell";
-import type {Metadata}from "next";
-export const metadata:Metadata={title:"Prevenzione",description:"Percorsi dimostrativi di prevenzione e check-up per NEX Medical Institute.",alternates:{canonical:"/prevenzione"}};
-const paths=[["Check-up completo","Un percorso di valutazione generale da personalizzare con il medico.","/images/03-prevenzione/01-check-up/complete-checkup.webp"],["Prevenzione donna","Attenzione alla salute femminile nelle diverse fasi della vita.","/images/03-prevenzione/02-prevenzione-donna/women-health.webp"],["Prevenzione uomo","Controlli e valutazioni orientati alla prevenzione maschile.","/images/03-prevenzione/03-prevenzione-uomo/men-health.webp"]];
-export default function Prevenzione(){return <PageFrame eyebrow="Prendersi cura, in anticipo" title={<>La prevenzione è<br/>una scelta quotidiana.</>} lead="Percorsi pensati per accompagnarti nel monitoraggio della salute, con valutazioni da concordare insieme ai professionisti."><div className="inner-grid">{paths.map(([t,d,img],i)=><article className="inner-card" key={t}><div className="inner-image tall"><Image src={img} alt={t} fill/></div><div className="inner-card-copy"><span className="eyebrow">Percorso 0{i+1}</span><h2>{t}</h2><p>{d}</p><Link className="text-link" href="/contatti">Chiedi informazioni <ArrowUpRight size={17}/></Link></div></article>)}</div><section className="note-panel"><span className="eyebrow">Un percorso su misura</span><h2>La prevenzione parte dall’ascolto.</h2><p>Non esiste un programma uguale per tutti. Il medico valuta esigenze, età, storia personale e fattori di rischio per orientare gli eventuali approfondimenti.</p><Link className="button" href="/prenota">Parla con un professionista <ArrowUpRight size={17}/></Link></section></PageFrame>}
+import Image from "next/image";
+import { AppointmentCTA } from "@/components/appointment-cta";
+import { PageFrame } from "@/components/page-frame";
+import { PrimaryButton } from "@/components/primary-button";
+import { clinicalDisclaimer, crumb, pages, ui } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata({
+  title: "Prevenzione",
+  description: pages.prevenzione.seo,
+  path: "/prevenzione",
+  image: pages.prevenzione.paths[0].image,
+});
+
+export default function PrevenzionePage() {
+  return (
+    <PageFrame eyebrow={pages.prevenzione.eyebrow} title={pages.prevenzione.title} lede={pages.prevenzione.lede} crumbs={crumb({ label: "Prevenzione" })}>
+      <div className="page-sections">
+        <div className="card-grid">
+          {pages.prevenzione.paths.map((path, index) => (
+            <article key={path.title}>
+              <div className="image-frame ratio-square">
+                <Image src={path.image.src} alt={path.image.alt} fill sizes="(max-width: 699px) 100vw, 33vw" priority={index === 0} />
+              </div>
+              <div className="card-copy">
+                <h2>{path.title}</h2>
+                <p>{path.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <section className="note-panel">
+          <p className="kicker">{pages.prevenzione.eyebrow}</p>
+          <h2>{pages.prevenzione.philosophyTitle}</h2>
+          <p>{pages.prevenzione.philosophy}</p>
+          <PrimaryButton href="/prenota">{ui.book}</PrimaryButton>
+        </section>
+        <p className="demo-flag">{clinicalDisclaimer}</p>
+        <AppointmentCTA />
+      </div>
+    </PageFrame>
+  );
+}

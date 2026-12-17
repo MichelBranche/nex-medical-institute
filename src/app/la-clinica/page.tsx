@@ -1,17 +1,47 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { PageFrame } from "@/components/site-shell";
-import type { Metadata } from "next";
+import { AppointmentCTA } from "@/components/appointment-cta";
+import { ImageSection } from "@/components/image-section";
+import { PageFrame } from "@/components/page-frame";
+import { clinicalDisclaimer, crumb, pages, photos, ui } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "La clinica", description: "Architettura, ambienti e approccio dimostrativo di NEX Medical Institute.", alternates: { canonical: "/la-clinica" } };
+export const metadata = pageMetadata({
+  title: "La clinica",
+  description: pages.clinica.seo,
+  path: "/la-clinica",
+  image: photos.waiting,
+});
 
-export default function Clinic() {
-  return <PageFrame eyebrow="NEX Medical Institute · La struttura" title={<>Un luogo pensato<br/>intorno alla persona.</>} lead="Un ambiente accogliente, competenze multidisciplinari e tecnologie selezionate: ogni dettaglio è pensato per accompagnare la persona con attenzione.">
-    <section className="feature-split"><div className="feature-photo"><Image src="/images/01-Ambienti/01-reception/reception-main.webp" alt="Reception dimostrativa di NEX Medical Institute" fill sizes="(max-width: 760px) 90vw, 45vw" priority/></div><div><span className="eyebrow">Il nostro modo di prenderci cura</span><h2>Competenza clinica.<br/>Attenzione umana.</h2><p>Crediamo in una medicina che sappia ascoltare. La proposta NEX mette in relazione aree specialistiche, percorsi diagnostici e servizi, con una visione coordinata della salute.</p><Link className="text-link" href="/medici">Incontra l’équipe <ArrowUpRight size={17}/></Link></div></section>
-    <section className="value-grid"><article><b>01</b><h3>Un approccio integrato</h3><p>Specialisti di aree diverse possono collaborare per costruire percorsi coerenti.</p></article><article><b>02</b><h3>Spazi accoglienti</h3><p>Ambienti pensati per offrire comfort, riservatezza e semplicità.</p></article><article><b>03</b><h3>Tecnologia consapevole</h3><p>Strumenti diagnostici presentati come parte del concept, senza dichiarazioni di certificazione o disponibilità effettiva.</p></article></section>
-    <section className="wide-photo"><Image src="/images/01-Ambienti/03-spazi-comuni/waiting-room.webp" alt="Sala d’attesa dimostrativa" fill sizes="(max-width: 760px) 100vw, 90vw"/><div><span className="eyebrow">Gli ambienti</span><h2>Accoglienza, calma,<br/>cura dei dettagli.</h2></div></section>
-    <section className="environment-gallery" aria-label="Dettagli degli ambienti"><figure><div><Image src="/images/01-Ambienti/01-reception/clinic-corridor.webp" alt="Corridoio dimostrativo della struttura" fill sizes="(max-width: 700px) 90vw, 44vw"/></div><figcaption>Il percorso · corridoio</figcaption></figure><figure><div><Image src="/images/01-Ambienti/02-architettura/architectural-detail.webp" alt="Dettaglio architettonico dimostrativo" fill sizes="(max-width: 700px) 90vw, 44vw"/></div><figcaption>La materia · dettaglio architettonico</figcaption></figure></section>
-    <p className="disclaimer">NEX Medical Institute è un progetto dimostrativo: gli ambienti e i servizi illustrati non rappresentano una struttura sanitaria operativa.</p>
-  </PageFrame>;
+export default function ClinicaPage() {
+  return (
+    <PageFrame eyebrow={pages.clinica.eyebrow} title={pages.clinica.title} lede={pages.clinica.lede} crumbs={crumb({ label: "La struttura" })}>
+      <div className="page-sections">
+        <section className="detail-grid">
+          <ImageSection image={photos.reception} ratio="wide" priority sizes="(max-width: 1023px) 100vw, 52vw" />
+          <div className="intro-copy">
+            <h2>{pages.clinica.storyTitle}</h2>
+            <p className="lede">{pages.clinica.story}</p>
+            <Link className="text-link" href="/medici">{ui.meetTeam}</Link>
+          </div>
+        </section>
+        <div className="value-grid">
+          {pages.clinica.values.map((value) => (
+            <article key={value.index}>
+              <span>{value.index}</span>
+              <h3>{value.title}</h3>
+              <p>{value.text}</p>
+            </article>
+          ))}
+        </div>
+        <ImageSection image={photos.waiting} ratio="wide" caption={photos.waiting.alt} sizes="100vw" />
+        <div className="env-grid">
+          <ImageSection image={photos.corridor} caption={photos.corridor.alt} sizes="(max-width: 799px) 100vw, 50vw" />
+          <ImageSection image={photos.architecture} caption={photos.architecture.alt} sizes="(max-width: 799px) 100vw, 50vw" />
+          <ImageSection image={photos.physiotherapyRoom} caption={photos.physiotherapyRoom.alt} sizes="(max-width: 799px) 100vw, 50vw" />
+        </div>
+        <p className="demo-flag">{clinicalDisclaimer}</p>
+        <AppointmentCTA />
+      </div>
+    </PageFrame>
+  );
 }

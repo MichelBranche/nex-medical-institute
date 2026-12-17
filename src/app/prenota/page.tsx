@@ -1,10 +1,28 @@
 import { BookingForm } from "@/components/demo-forms";
-import { PageFrame } from "@/components/site-shell";
-import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Prenota una visita", description: "Prova il flusso dimostrativo di richiesta appuntamento NEX. Nessuna informazione viene inviata o salvata.", alternates: { canonical: "/prenota" } };
+import { PageFrame } from "@/components/page-frame";
+import { crumb, isSpecialtySlug, pages, ui } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export default async function BookingPage({ searchParams }: { searchParams: Promise<{ area?: string }> }) {
-  const { area = "" } = await searchParams;
-  const preferredArea = ["odontoiatria", "cardiologia", "ortopedia", "dermatologia", "psicologia"].includes(area) ? area[0].toUpperCase() + area.slice(1) : "";
-  return <PageFrame eyebrow="Prenotazioni" title={<>Un primo passo,<br/>con semplicità.</>} lead="Scegli un’area e indicaci come ricontattarti. Questa esperienza è una simulazione e non gestisce appuntamenti reali."><div className="booking-layout"><BookingForm preferredArea={preferredArea}/><aside className="booking-aside"><span className="eyebrow">Prima di iniziare</span><h2>Una simulazione, pensata con cura.</h2><p>Non inserire dati personali reali né informazioni relative alla salute. I campi sono utilizzati solo per mostrarti il flusso e non vengono trasmessi o salvati.</p><span className="aside-rule"/><p>Se stai cercando assistenza medica, rivolgiti a un servizio sanitario operativo.</p></aside></div></PageFrame>;
+export const metadata = pageMetadata({
+  title: "Prenota una visita",
+  description: pages.prenota.seo,
+  path: "/prenota",
+});
+
+export default async function PrenotaPage({ searchParams }: { searchParams: Promise<{ area?: string; esito?: string }> }) {
+  const params = await searchParams;
+  const area = params.area && isSpecialtySlug(params.area) ? params.area : "";
+
+  return (
+    <PageFrame eyebrow={pages.prenota.eyebrow} title={pages.prenota.title} lede={pages.prenota.lede} crumbs={crumb({ label: ui.book })}>
+      <div className="booking-layout">
+        <BookingForm preferredArea={area} blocked={params.esito === "solo-browser"} />
+        <aside className="booking-aside">
+          <p className="kicker">{ui.demoBadge}</p>
+          <h2>{pages.prenota.asideTitle}</h2>
+          <p>{pages.prenota.aside}</p>
+        </aside>
+      </div>
+    </PageFrame>
+  );
 }

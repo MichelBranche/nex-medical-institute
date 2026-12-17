@@ -1,16 +1,64 @@
-import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import { PageFrame } from "@/components/site-shell";
-import { ArrowUpRight } from "lucide-react";
-import type { Metadata } from "next";
-const data:Record<string,{title:string;intro:string;image:string;room:string;doctor:string;focus:string[];approach:string}>={
-odontoiatria:{title:"Odontoiatria",intro:"Prevenzione, valutazione e trattamenti per la salute orale, con attenzione alla storia e alle necessità di ogni persona.",image:"/images/02-specializzazioni/01-odontoiatria/dental-anatomy.webp",room:"/images/06-ambulatori/01-odontoiatria/dental-room.webp",doctor:"Dott.ssa Elena Moretti",focus:["Prevenzione e igiene orale","Valutazione della salute dentale","Percorsi di riabilitazione orale"],approach:"Una visita inizia dall’ascolto e dalla valutazione della situazione orale, per concordare insieme eventuali approfondimenti e opzioni di cura."},
-cardiologia:{title:"Cardiologia",intro:"Un’area dedicata alla valutazione della salute cardiovascolare e al dialogo con il medico sui fattori di rischio e sulla prevenzione.",image:"/images/02-specializzazioni/02-cardiologia/heart-anatomy.webp",room:"/images/06-ambulatori/02-cardiologia/cardiology-room.webp",doctor:"Dott. Marco Rinaldi",focus:["Valutazione cardiologica","Prevenzione cardiovascolare","Orientamento agli approfondimenti diagnostici"],approach:"Il percorso considera la storia individuale e le esigenze della persona. Gli esami appropriati vengono indicati dallo specialista dopo la valutazione."},
-ortopedia:{title:"Ortopedia",intro:"Valutazione delle condizioni dell’apparato muscolo-scheletrico e attenzione al movimento e al recupero funzionale.",image:"/images/02-specializzazioni/03-ortopedia/spine-anatomy.webp",room:"/images/06-ambulatori/04-fisioterapia/physiotherapy-room.webp",doctor:"Dott. Paolo Conti",focus:["Valutazione articolare e muscolare","Orientamento per dolori e limitazioni del movimento","Indicazioni per percorsi di recupero"],approach:"Ogni valutazione parte dai sintomi riferiti e dalla storia della persona. Gli obiettivi e gli eventuali approfondimenti sono concordati con il professionista."},
-dermatologia:{title:"Dermatologia",intro:"Visite e percorsi dedicati alla prevenzione e alla valutazione della salute della pelle nelle diverse fasi della vita.",image:"/images/02-specializzazioni/04-dermatologia/skin-texture.webp",room:"/images/06-ambulatori/03-dermatologia/dermatology-room.webp",doctor:"Dott.ssa Giulia Serra",focus:["Valutazione dermatologica","Prevenzione e osservazione della pelle","Orientamento ai trattamenti specialistici"],approach:"Il confronto con lo specialista aiuta a individuare le esigenze e a valutare eventuali controlli o trattamenti, in base al singolo caso."},
-psicologia:{title:"Psicologia",intro:"Uno spazio di ascolto e supporto psicologico, pensato per affrontare con riservatezza i momenti e i cambiamenti della vita.",image:"/images/02-specializzazioni/05-psicologia/psychology-care.webp",room:"/images/06-ambulatori/07-psicologia/psychology-room.webp",doctor:"Dott.ssa Andrea Ferri",focus:["Colloqui di ascolto e orientamento","Supporto nei momenti di cambiamento","Percorsi concordati con la persona"],approach:"Il percorso prende forma attraverso il dialogo, con attenzione alla riservatezza, alle necessità individuali e agli obiettivi definiti insieme."}
-};
-export function generateStaticParams(){return Object.keys(data).map(slug=>({slug}));}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const item=data[slug];return item?{title:item.title,description:item.intro,alternates:{canonical:`/specializzazioni/${slug}`}}:{title:"Specializzazione non trovata"};}
-export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const item=data[slug];if(!item)notFound();return <PageFrame eyebrow={`Area specialistica · ${item.title}`} title={item.title} lead={item.intro}><section className="detail-hero"><div><span className="eyebrow">Un percorso dedicato</span><h2>Attenzione alla persona, prima di tutto.</h2><p>{item.approach}</p><Link className="button" href={`/prenota?area=${slug}`}>Richiedi un appuntamento <ArrowUpRight size={17}/></Link></div><div className="detail-image"><Image src={item.image} alt={`Immagine dedicata a ${item.title}`} fill sizes="(max-width: 760px) 90vw, 48vw" priority/></div></section><section className="specialty-details"><div><span className="eyebrow">L’area comprende</span><h2>Un confronto per capire il prossimo passo.</h2><ul className="focus-list">{item.focus.map((focus,i)=><li key={focus}><span>0{i+1}</span>{focus}</li>)}</ul><p className="disclaimer">Contenuti a scopo dimostrativo. La disponibilità delle prestazioni e le indicazioni cliniche vanno verificate con un professionista sanitario.</p></div><aside className="specialty-person"><span className="eyebrow">Professionista associato nel progetto</span><h3>{item.doctor}</h3><p>Profilo e attività illustrativi, senza dichiarazione di credenziali reali.</p><Link className="text-link" href="/medici">Conosci l’équipe <ArrowUpRight size={16}/></Link></aside></section><section className="wide-photo"><Image src={item.room} alt={`Ambiente dimostrativo per ${item.title}`} fill sizes="(max-width: 760px) 100vw, 90vw"/><div><span className="eyebrow">Gli ambienti</span><h2>Spazi progettati<br/>per accoglierti.</h2></div></section><section className="note-panel"><span className="eyebrow">Il prossimo passo</span><h2>Vuoi saperne di più?</h2><p>Questa pagina descrive un’esperienza dimostrativa, non un servizio sanitario attivo.</p><Link className="button" href={`/prenota?area=${slug}`}>Prova il flusso di prenotazione <ArrowUpRight size={17}/></Link></section></PageFrame>}
+import { AppointmentCTA } from "@/components/appointment-cta";
+import { DoctorCard } from "@/components/doctor-card";
+import { ImageSection } from "@/components/image-section";
+import { PageFrame } from "@/components/page-frame";
+import { PrimaryButton } from "@/components/primary-button";
+import { clinicalDisclaimer, crumb, doctors, isSpecialtySlug, navigation, specialties, specialtySlugs, ui } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
+
+export function generateStaticParams() {
+  return specialtySlugs.map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (!isSpecialtySlug(slug)) return { title: "Specializzazione" };
+  const item = specialties[slug];
+  return pageMetadata({
+    title: item.name,
+    description: item.seo,
+    path: `/specializzazioni/${slug}`,
+    image: item.room,
+  });
+}
+
+export default async function SpecialtyPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (!isSpecialtySlug(slug)) notFound();
+  const item = specialties[slug];
+  const doctor = doctors[slug];
+
+  return (
+    <PageFrame
+      eyebrow={item.name}
+      title={item.name}
+      lede={item.summary}
+      crumbs={crumb({ href: "/specializzazioni", label: navigation[0].label }, { label: item.name })}
+    >
+      <div className="page-sections">
+        <section className="detail-grid">
+          <div className="intro-copy">
+            <h2>{item.servicesTitle}</h2>
+            <p className="lede">{item.servicesLede}</p>
+            <ul className="service-list">
+              {item.services.map((service, index) => (
+                <li key={service}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  {service}
+                </li>
+              ))}
+            </ul>
+            <p>{item.visit}</p>
+            <PrimaryButton href={`/prenota?area=${slug}`}>{ui.requestVisit}</PrimaryButton>
+          </div>
+          <ImageSection image={item.image} ratio="square" priority sizes="(max-width: 1023px) 100vw, 46vw" />
+        </section>
+        <DoctorCard doctor={doctor} variant="panel" />
+        <ImageSection image={item.room} ratio="wide" caption={item.roomCaption} sizes="100vw" />
+        <p className="demo-flag">{clinicalDisclaimer}</p>
+        <AppointmentCTA href={`/prenota?area=${slug}`} text={item.cardText} />
+      </div>
+    </PageFrame>
+  );
+}

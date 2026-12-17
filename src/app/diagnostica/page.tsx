@@ -1,5 +1,36 @@
-import Image from "next/image";import Link from "next/link";import {ArrowUpRight} from "lucide-react";import {PageFrame} from "@/components/site-shell";
-import type {Metadata} from "next";
-export const metadata:Metadata={title:"Diagnostica",description:"Una presentazione dimostrativa delle capacità diagnostiche e degli ambienti NEX.",alternates:{canonical:"/diagnostica"}};
-const items=[["Risonanza magnetica","Esami di diagnostica per immagini con apparecchiature dedicate.","/images/04-diagnostica/01-diagnostica-avanzata/mri-scanner.webp"],["Laboratorio","Un supporto integrato al percorso di valutazione e prevenzione.","/images/06-ambulatori/06-laboratorio/diagnostic-laboratory.webp"],["Visite specialistiche","Valutazioni cliniche coordinate con gli specialisti NEX.","/images/06-ambulatori/05-visite-specialistiche/medical-examination-room.webp"]];
-export default function Diagnostica(){return <PageFrame eyebrow="Tecnologia e precisione" title={<>La diagnosi è il primo<br/>passo della cura.</>} lead="Tecnologie e competenze al servizio di valutazioni accurate. Un percorso diagnostico pensato per integrarsi con la presa in carico specialistica."><div className="diagnostic-hero"><Image src={items[0][2]} alt="Risonanza magnetica" fill/><div><span className="eyebrow">Diagnostica avanzata</span><h2>Precisione che<br/>accompagna la cura.</h2></div></div><div className="inner-grid">{items.map(([t,d,img],i)=><article className="inner-card" key={t}><div className="inner-image"><Image src={img} alt={t} fill/></div><div className="inner-card-copy"><span className="eyebrow">0{i+1} / Servizi</span><h2>{t}</h2><p>{d}</p></div></article>)}</div><p className="disclaimer">Le prestazioni e le tecnologie illustrate hanno finalità dimostrativa. Disponibilità e indicazioni devono essere verificate con la struttura.</p><Link className="text-link" href="/contatti">Richiedi informazioni <ArrowUpRight size={17}/></Link></PageFrame>}
+import { AppointmentCTA } from "@/components/appointment-cta";
+import { ImageSection } from "@/components/image-section";
+import { PageFrame } from "@/components/page-frame";
+import { clinicalDisclaimer, crumb, pages } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
+
+const items = pages.diagnostica.items;
+
+export const metadata = pageMetadata({
+  title: "Diagnostica",
+  description: pages.diagnostica.seo,
+  path: "/diagnostica",
+  image: items[0].image,
+});
+
+export default function DiagnosticaPage() {
+  return (
+    <PageFrame eyebrow={pages.diagnostica.eyebrow} title={pages.diagnostica.title} lede={pages.diagnostica.lede} crumbs={crumb({ label: "Diagnostica" })}>
+      <div className="page-sections">
+        <div className="card-grid">
+          {items.map((item, index) => (
+            <article key={item.title}>
+              <ImageSection image={item.image} ratio="wide" priority={index === 0} sizes="(max-width: 699px) 100vw, 33vw" />
+              <div className="card-copy">
+                <h2>{item.title}</h2>
+                <p>{item.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="demo-flag">{clinicalDisclaimer}</p>
+        <AppointmentCTA />
+      </div>
+    </PageFrame>
+  );
+}

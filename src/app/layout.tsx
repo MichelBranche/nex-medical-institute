@@ -1,23 +1,59 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { Geist } from "next/font/google";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { defaultOg, home, site, ui } from "@/content/site";
 import "./globals.css";
 
+const geist = Geist({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-geist",
+});
+
+const satoshi = localFont({
+  src: [
+    { path: "../fonts/Satoshi-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/Satoshi-Medium.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/Satoshi-Bold.woff2", weight: "700", style: "normal" },
+  ],
+  display: "swap",
+  variable: "--font-satoshi",
+  adjustFontFallback: "Arial",
+});
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nex-medical-institute.vercel.app"),
-  title: { default: "NEX Medical Institute | Salute e prevenzione", template: "%s | NEX Medical Institute" },
-  description: "Un’esperienza digitale dimostrativa per un istituto medico polispecialistico: aree specialistiche, prevenzione, diagnostica e attenzione alla persona.",
-  alternates: { canonical: "/" },
+  metadataBase: new URL(site.url),
+  title: { default: site.name, template: `%s | ${site.name}` },
+  description: home.seoDescription,
+  applicationName: site.name,
+  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   openGraph: {
     type: "website",
     locale: "it_IT",
-    siteName: "NEX Medical Institute",
-    title: "NEX Medical Institute | Salute e prevenzione",
-    description: "Un’esperienza digitale dimostrativa per un istituto medico polispecialistico.",
-    url: "https://nex-medical-institute.vercel.app",
-    images: [{ url: "/images/01-Ambienti/01-reception/reception-main.webp", width: 1672, height: 941, alt: "Reception dimostrativa di NEX Medical Institute" }],
+    siteName: site.name,
+    images: [{ url: defaultOg.src, width: defaultOg.width, height: defaultOg.height, alt: defaultOg.alt }],
   },
-  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#4b202e",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="it"><body>{children}</body></html>;
+  return (
+    <html lang="it" className={`${geist.variable} ${satoshi.variable}`}>
+      <body>
+        <a className="skip-link" href="#contenuto">
+          {ui.skip}
+        </a>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+      </body>
+    </html>
+  );
 }

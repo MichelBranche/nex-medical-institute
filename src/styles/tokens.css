@@ -1,0 +1,57 @@
+/* NEX tokens. Colours, type, space, radii, motion and z-index live only here. */
+
+:root {
+  --page: #f7f3ee;
+  --paper: #fbf8f4;
+  --sand: #efe4dc;
+  --blush: #eadbd7;
+  --ink: #281b20;
+  --muted: #5c534f;
+  --burgundy: #682d3d;
+  --wine: #4b202e;
+  --line: #ded4cc;
+  --line-strong: #cfc2bb;
+  --accent: #682d3d;
+  --on-accent: #fbf8f4;
+  --on-wine: #f6eeea;
+  --wine-muted: #e7d5d1;
+  --danger: #7c2d36;
+  --danger-bg: #f8ecea;
+  --plate: color-mix(in srgb, var(--paper) 92%, transparent);
+  --inverse-line: color-mix(in srgb, var(--on-wine) 42%, transparent);
+  --hairline: color-mix(in srgb, var(--ink) 14%, var(--line));
+
+  --font-display: var(--font-satoshi), "Arial", sans-serif;
+  --font-body: var(--font-geist), "Arial", sans-serif;
+
+  --text-h1: clamp(2.8rem, 6.4vw, 6rem);
+  --text-h2: clamp(2.4rem, 4.4vw, 4.25rem);
+  --text-h3: clamp(1.6rem, 2.4vw, 2.4rem);
+  --text-kicker: 0.875rem;
+  --tracking-display: -0.045em;
+  --leading-display: 0.96;
+  --leading-body: 1.65;
+
+  --frame: 10px;
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --card-pad: clamp(1.25rem, 2.6vw, 2.75rem);
+  --section-space: clamp(3.5rem, 7vw, 7rem);
+  --content: 90rem;
+
+  /* 20px: the system card radius, tightened slightly for a clinical tone. */
+  --radius-card: 1.25rem;
+  --radius-inner: 0.875rem;
+  --radius-pill: 999px;
+  --radius-control: 0.5rem;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.2s;
+  --dur: 0.3s;
+  --dur-slow: 0.45s;
+
+  --z-header: 40;
+  --z-menu: 50;
+  --z-skip: 60;
+
+  --header-offset: 6.5rem;
+}

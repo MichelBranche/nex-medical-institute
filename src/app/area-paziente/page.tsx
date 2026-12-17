@@ -1,1 +1,42 @@
-import Link from "next/link";import {ArrowUpRight} from "lucide-react";import {PageFrame} from "@/components/site-shell";import type{Metadata}from"next";export const metadata:Metadata={title:"Area paziente",description:"Una pagina informativa dimostrativa, senza accessi o dati clinici.",alternates:{canonical:"/area-paziente"}};export default function Area(){return <PageFrame eyebrow="Area paziente" title={<>Uno spazio informativo,<br/>senza accesso clinico.</>} lead="La pagina illustra come potrebbe presentarsi un punto di orientamento per i pazienti."><section className="note-panel"><span className="eyebrow">Funzionalità dimostrativa</span><h2>Non sono previsti account o dati clinici.</h2><p>Questa pagina non offre accesso autenticato, referti, documenti o cartelle cliniche. Non inserire credenziali o informazioni sanitarie. Per assistenza reale, rivolgiti a un servizio sanitario operativo.</p><Link className="button" href="/contatti">Contatti dimostrativi <ArrowUpRight size={17}/></Link></section></PageFrame>}
+import { PageFrame } from "@/components/page-frame";
+import { PrimaryButton } from "@/components/primary-button";
+import { SecondaryButton } from "@/components/secondary-button";
+import { crumb, legalNav, navigation, pages, site, ui } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata({
+  title: "Area paziente",
+  description: pages.area.seo,
+  path: "/area-paziente",
+});
+
+export default function AreaPazientePage() {
+  const contactLink = navigation.find((item) => item.href === "/contatti");
+  const faqLink = legalNav.find((item) => item.href === "/faq");
+  const privacyLink = legalNav.find((item) => item.href === "/privacy");
+
+  return (
+    <PageFrame eyebrow={pages.area.eyebrow} title={pages.area.title} lede={pages.area.lede} crumbs={crumb({ label: "Area paziente" })}>
+      <div className="page-sections">
+        <div className="value-grid">
+          {pages.area.points.map((point) => (
+            <article key={point.title}>
+              <h3>{point.title}</h3>
+              <p>{point.text}</p>
+            </article>
+          ))}
+        </div>
+        <section className="note-panel">
+          <p className="kicker">{ui.demoBadge}</p>
+          <h2>{site.demoShort}</h2>
+          <p>{site.demoLong}</p>
+          <div className="stack-actions">
+            {contactLink ? <PrimaryButton href={contactLink.href}>{contactLink.label}</PrimaryButton> : null}
+            {faqLink ? <SecondaryButton href={faqLink.href}>{faqLink.label}</SecondaryButton> : null}
+            {privacyLink ? <SecondaryButton href={privacyLink.href}>{privacyLink.label}</SecondaryButton> : null}
+          </div>
+        </section>
+      </div>
+    </PageFrame>
+  );
+}

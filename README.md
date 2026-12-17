@@ -28,6 +28,8 @@ npm run start
 
 The legacy `/clinica` path redirects to `/la-clinica`.
 
+The site is a demonstration and stays out of search indexes: `robots` is `noindex, nofollow` and `robots.txt` disallows crawlers. Titles, descriptions, canonical URLs and the sitemap remain in place for structure.
+
 ## Photography
 
 The supplied photographs are in `public/images/`, arranged by environment, specialization, prevention, diagnostics, team and clinical room. The original WebP files were resized and recompressed for the site; the supplied archive and mockups are not included.

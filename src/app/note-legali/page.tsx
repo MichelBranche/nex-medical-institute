@@ -1,1 +1,8 @@
-import {PageFrame}from"@/components/site-shell";import type{Metadata}from"next";export const metadata:Metadata={title:"Note legali",description:"Natura dimostrativa dei contenuti NEX Medical Institute.",alternates:{canonical:"/note-legali"}};export default function Note(){return <PageFrame eyebrow="Informazioni legali" title="Note legali." lead="NEX Medical Institute è un progetto dimostrativo sviluppato a fini di presentazione."><div className="legal-copy"><h2>Contenuti non riferiti a una struttura operativa</h2><p>Nomi, ritratti, recapiti, località, orari, prestazioni e contenuti clinici presenti nel prototipo sono esemplificativi e non devono essere interpretati come informazioni relative a una struttura sanitaria reale. Non vengono dichiarate qualifiche, abilitazioni o certificazioni professionali.</p><p>Le informazioni presentate non costituiscono parere medico e non sostituiscono il confronto con un professionista sanitario. I recapiti sono elementi dimostrativi, non canali per assistenza o prenotazioni.</p></div></PageFrame>}
+import { LegalPage, legalMetadata } from "@/components/legal-page";
+import { legal, pages } from "@/content/site";
+
+export const metadata = legalMetadata("/note-legali", "Note legali", pages.legal.seo);
+
+export default function NoteLegaliPage() {
+  return <LegalPage kind="legal" sections={legal.notes} title="Note legali" />;
+}

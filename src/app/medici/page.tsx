@@ -1,8 +1,22 @@
-import Image from "next/image";
-import { PageFrame } from "@/components/site-shell";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Équipe medica", description: "Conosci i profili dimostrativi dell’équipe multidisciplinare NEX.", alternates: { canonical: "/medici" } };
-const people=[["Dott. Marco Rinaldi","Cardiologia","marco-rinaldi.webp","01-cardiologia"],["Dott.ssa Elena Moretti","Odontoiatria","elena-moretti.webp","02-odontoiatria"],["Dott. Paolo Conti","Ortopedia","paolo-conti.webp","03-ortopedia"],["Dott.ssa Giulia Serra","Dermatologia","giulia-serra.webp","04-dermatologia"],["Dott. Andrea Ferri","Psicologia","psychologist-portrait.webp","05-psicologia"]];
-export default function Page(){return <PageFrame eyebrow="Le persone di NEX" title={<>Professionisti<br/>al tuo fianco.</>} lead="I profili e le immagini presentati fanno parte di una dimostrazione di identità digitale. Nessuna qualifica professionale reale è dichiarata."><div className="inner-grid people-grid">{people.map(([name,spec,file,folder])=><article className="person-card" key={file}><div className="person-image"><Image src={`/images/05-equipe-medica/${folder}/${file}`} alt={`Ritratto dimostrativo di ${name}`} fill sizes="(max-width:700px) 90vw, 30vw"/></div><div className="person-copy"><span className="eyebrow">Area specialistica</span><h2>{name}</h2><p>{spec}</p><p className="person-note">Profilo dimostrativo · informazioni professionali non disponibili</p><Link className="text-link" href="/prenota">Richiedi un appuntamento <ArrowUpRight size={16}/></Link></div></article>)}</div></PageFrame>}
+import { DoctorCard } from "@/components/doctor-card";
+import { PageFrame } from "@/components/page-frame";
+import { crumb, doctors, pages, teamOrder } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata({
+  title: "Équipe medica",
+  description: pages.medici.seo,
+  path: "/medici",
+});
+
+export default function MediciPage() {
+  return (
+    <PageFrame eyebrow={pages.medici.eyebrow} title={pages.medici.title} lede={pages.medici.lede} crumbs={crumb({ label: "Équipe" })}>
+      <div className="doctor-grid">
+        {teamOrder.map((slug) => (
+          <DoctorCard key={slug} doctor={doctors[slug]} variant="profile" />
+        ))}
+      </div>
+    </PageFrame>
+  );
+}

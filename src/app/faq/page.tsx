@@ -1,1 +1,28 @@
-import {PageFrame} from "@/components/site-shell";import type{Metadata}from"next";export const metadata:Metadata={title:"Domande frequenti",description:"Risposte dimostrative su appuntamenti, visite, diagnostica e servizi NEX.",alternates:{canonical:"/faq"}};const qs=[["Come posso prenotare una visita?","Puoi esplorare il modulo dimostrativo di richiesta appuntamento. Non inoltra richieste a una struttura reale."],["Cosa succede durante una prima visita?","In una struttura operativa il professionista raccoglie le informazioni pertinenti e concorda con la persona le valutazioni utili. I dettagli dipendono dall’area specialistica."],["Come scelgo lo specialista?","Puoi consultare le cinque aree presentate e i profili illustrativi dell’équipe. Per una necessità reale, chiedi orientamento a un professionista sanitario."],["Quali servizi diagnostici sono illustrati?","La demo mostra ambienti di diagnostica per immagini e laboratorio. Non dichiara disponibilità, specifiche o accreditamenti reali."],["A cosa servono i percorsi di prevenzione?","Le pagine presentano contenuti esemplificativi su check-up e prevenzione. Il professionista valuta indicazioni e controlli adatti alla singola persona."],["Come contatto NEX?","La pagina Contatti include recapiti e orari di esempio, che non corrispondono a una struttura operativa."],["Il modulo conserva i miei dati?","No. I moduli sono simulazioni locali: non trasmettono né archiviano le informazioni inserite. Non usare dati reali."],["L’area paziente dà accesso a documenti clinici?","No. L’area paziente è soltanto informativa e non implementa accesso, account o documenti sanitari."]];export default function FAQ(){return <PageFrame eyebrow="Informazioni utili" title="Domande frequenti." lead="Risposte essenziali per orientarti tra le pagine di questo progetto dimostrativo."><div className="faq-list">{qs.map(([q,a],i)=><details key={q}><summary><span>{String(i+1).padStart(2,"0")}</span>{q}<b>+</b></summary><p>{a}</p></details>)}</div></PageFrame>}
+import { PageFrame } from "@/components/page-frame";
+import { crumb, faq, pages } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata({
+  title: "Domande frequenti",
+  description: pages.faq.seo,
+  path: "/faq",
+});
+
+export default function FaqPage() {
+  return (
+    <PageFrame eyebrow={pages.faq.eyebrow} title={pages.faq.title} lede={pages.faq.lede} crumbs={crumb({ label: "Domande frequenti" })}>
+      <div className="faq-list">
+        {faq.map((item, index) => (
+          <details key={item.question} name="faq">
+            <summary>
+              <span className="faq-index">{String(index + 1).padStart(2, "0")}</span>
+              <span className="faq-q">{item.question}</span>
+              <span className="faq-plus" aria-hidden="true" />
+            </summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </PageFrame>
+  );
+}
