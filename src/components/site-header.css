@@ -39,7 +39,7 @@
   height: 52px;
   padding: 4px 6px;
   border-color: var(--line);
-  background: color-mix(in srgb, var(--paper) 96%, transparent);
+  background: var(--paper);
   -webkit-backdrop-filter: blur(18px) saturate(1.1);
   backdrop-filter: blur(18px) saturate(1.1);
   transition:
