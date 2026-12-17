@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Geist } from "next/font/google";
+import { RouteProgress } from "@/components/route-progress";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SiteMotion } from "@/components/site-motion";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { defaultOg, home, site, ui } from "@/content/site";
 import "./globals.css";
 
@@ -47,11 +50,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="it" className={`${geist.variable} ${satoshi.variable}`}>
       <body>
+        <SmoothScroll />
         <a className="skip-link" href="#contenuto">
           {ui.skip}
         </a>
+        <RouteProgress />
         <SiteHeader />
-        {children}
+        <SiteMotion>{children}</SiteMotion>
         <SiteFooter />
       </body>
     </html>

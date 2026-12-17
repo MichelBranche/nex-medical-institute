@@ -19,7 +19,11 @@ export default function FaqPage() {
               <span className="faq-q">{item.question}</span>
               <span className="faq-plus" aria-hidden="true" />
             </summary>
-            <p>{item.answer}</p>
+            <div className="faq-panel">
+              <div>
+                <p>{item.answer}</p>
+              </div>
+            </div>
           </details>
         ))}
       </div>

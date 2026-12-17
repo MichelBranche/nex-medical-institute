@@ -4,10 +4,11 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 
 body {
   margin: 0;
+  padding-top: 5rem;
   background: var(--page);
   color: var(--ink);
   font-family: var(--font-body);
@@ -59,7 +60,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 
 .skip-link {
-  position: absolute;
+  position: fixed;
   left: var(--gutter);
   top: 0;
   z-index: var(--z-skip);
@@ -142,24 +143,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-weight: 500;
 }
 
-.site-header {
-  position: sticky;
+.route-progress {
+  position: fixed;
   top: 0;
-  z-index: var(--z-header);
-  padding: var(--frame) var(--gutter) 0;
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  min-height: 4.25rem;
-  width: min(var(--content), 100%);
-  margin-inline: auto;
-  padding-inline: clamp(0.85rem, 2vw, 1.4rem);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
+  left: 0;
+  z-index: calc(var(--z-header) + 8);
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  pointer-events: none;
 }
 
 .wordmark {
@@ -186,62 +179,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
   text-transform: uppercase;
 }
 
-.desktop-nav {
-  display: none;
-  align-items: center;
-  gap: clamp(0.7rem, 1.4vw, 1.6rem);
-  margin-inline: auto;
+.spec-card,
+.path-card,
+.doctor-card,
+.directory-card-link,
+.proof a {
+  transition: transform 0.4s var(--spring-ui, var(--ease));
 }
-
-.desktop-nav a {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.9375rem;
-  color: var(--muted);
-}
-
-.desktop-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
-.header-cta { display: none; }
-
-.mobile-nav { position: relative; margin-left: auto; }
-.mobile-nav summary {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  list-style: none;
-  cursor: pointer;
-  color: var(--wine);
-}
-.mobile-nav summary::-webkit-details-marker { display: none; }
-.mobile-nav .icon-close { display: none; }
-.mobile-nav[open] .icon-open { display: none; }
-.mobile-nav[open] .icon-close { display: block; }
-
-.mobile-panel {
-  position: absolute;
-  z-index: var(--z-menu);
-  top: calc(100% + 0.4rem);
-  right: 0;
-  width: min(22rem, calc(100vw - 2 * var(--gutter)));
-  padding: 0.4rem;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-}
-
-.mobile-panel ul { list-style: none; }
-.mobile-panel a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 48px;
-  padding-inline: 0.85rem;
-  border-bottom: 1px solid var(--line);
-}
-.mobile-panel a[aria-current="page"] { color: var(--accent); }
-.mobile-cta { width: calc(100% - 0.4rem); margin: 0.7rem 0.2rem 0.3rem; }
+.spec-card:hover,
+.path-card:hover,
+.doctor-card:hover,
+.directory-card-link:hover { transform: translateY(-4px); }
 
 .shell, .page-inner, .footer-inner, .band-inner {
   width: min(var(--content), 100%);
@@ -571,6 +519,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .faq-plus::before { left: 0; right: 0; top: 6px; height: 1.5px; }
 .faq-plus::after { top: 0; bottom: 0; left: 6px; width: 1.5px; }
 .faq-list details[open] .faq-plus { transform: rotate(45deg); }
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--spring-ui, var(--ease));
+}
+.faq-list details[open] .faq-panel { grid-template-rows: 1fr; }
+.faq-panel > div { overflow: hidden; }
 .faq-list details p { max-width: 42rem; padding: 0 2rem 1.1rem 2rem; color: var(--muted); }
 
 .site-footer {
@@ -674,8 +629,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 
 @media (min-width: 1100px) {
-  .desktop-nav, .header-cta { display: flex; }
-  .mobile-nav { display: none; }
   .hero-grid { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); align-items: center; }
   .prevention-grid { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); align-items: center; }
   .approach-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(14rem, 0.75fr); }
@@ -699,7 +652,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .card-copy .button,
   .doctor-profile .button,
   .success-panel .button { width: 100%; }
-  .header-inner .wordmark { margin-right: auto; }
   .faq-list details p { padding-inline: 0; }
 }
 
@@ -711,5 +663,5 @@ button, input, select, textarea { font: inherit; color: inherit; }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .button:active, .button:hover .button-icon, .spec-card:hover img { transform: none; }
+  .button:active, .button:hover .button-icon, .spec-card:hover, .path-card:hover, .doctor-card:hover, .directory-card-link:hover, .spec-card:hover img { transform: none; }
 }

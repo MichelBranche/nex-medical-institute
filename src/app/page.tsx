@@ -23,7 +23,7 @@ export const metadata = pageMetadata({
 export default function HomePage() {
   return (
     <main id="contenuto" tabIndex={-1}>
-      <section className="hero">
+      <section className="hero" data-hero>
         <div className="band-inner hero-grid">
           <div className="hero-copy">
             <p className="kicker">{home.hero.kicker}</p>
