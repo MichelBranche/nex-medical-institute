@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, HeartPulse, Layers3, MapPin, Menu, Stethoscope, UsersRound } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Layers3, Stethoscope, UsersRound } from "lucide-react";
+import { SiteHeader, SiteFooter } from "@/components/site-shell";
 
 const departments = [
   { title: "Odontoiatria", text: "Salute orale, estetica e riabilitazione dentale.", image: "/images/02-specializzazioni/01-odontoiatria/dental-anatomy.webp", icon: "tooth" },
@@ -13,7 +14,8 @@ const doctors = [
   ["Dott. Marco Rinaldi", "Cardiologia", "/images/05-equipe-medica/01-cardiologia/marco-rinaldi.webp"],
   ["Dott.ssa Elena Moretti", "Odontoiatria", "/images/05-equipe-medica/02-odontoiatria/elena-moretti.webp"],
   ["Dott. Paolo Conti", "Ortopedia", "/images/05-equipe-medica/03-ortopedia/paolo-conti.webp"],
-  ["Dott.ssa Giulia Serra", "Dermatologia", "/images/05-equipe-medica/04-dermatologia/giulia-serra.webp"]
+  ["Dott.ssa Giulia Serra", "Dermatologia", "/images/05-equipe-medica/04-dermatologia/giulia-serra.webp"],
+  ["Dott.ssa Andrea Ferri", "Psicologia", "/images/05-equipe-medica/05-psicologia/psychologist-portrait.webp"]
 ];
 
 function Eyebrow({ children }: { children: React.ReactNode }) { return <span className="eyebrow">{children}</span>; }
@@ -23,14 +25,7 @@ function Button({ children, href = "/prenota", secondary = false }: { children: 
 
 export default function Home() {
   return <main>
-    <header className="site-header">
-      <Link href="/" className="wordmark" aria-label="NEX Medical Institute home"><strong>NEX</strong><span>MEDICAL<br/>INSTITUTE</span></Link>
-      <nav className="desktop-nav" aria-label="Navigazione principale">
-        <Link href="/specializzazioni">Specializzazioni</Link><Link href="/medici">Équipe</Link><Link href="/clinica">La struttura</Link><Link href="/diagnostica">Diagnostica</Link><Link href="/prevenzione">Prevenzione</Link><Link href="/contatti">Contatti</Link>
-      </nav>
-      <Button>Prenota una visita</Button>
-      <button className="mobile-menu" aria-label="Apri il menu"><Menu /></button>
-    </header>
+    <SiteHeader/>
 
     <section className="hero">
       <div className="hero-copy">
@@ -86,12 +81,6 @@ export default function Home() {
       <div><Eyebrow>Prenota una visita</Eyebrow><h2>Inizia il tuo percorso<br/>di salute con NEX.</h2></div><div className="booking-copy"><p>Seleziona la specializzazione, scegli il professionista e prenota il tuo appuntamento online.</p><Button>Prenota una visita</Button></div>
     </section>
 
-    <footer className="footer">
-      <div className="footer-top"><div className="footer-brand"><Link href="/" className="footer-wordmark"><strong>NEX</strong><span>MEDICAL<br/>INSTITUTE</span></Link><p>Centro medico polispecialistico<br/>dedicato alla salute, alla prevenzione<br/>e al benessere della persona.</p><div className="socials"><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="YouTube">▶</a></div></div>
-      <div className="footer-col"><strong>Navigazione</strong><Link href="/specializzazioni">Specializzazioni</Link><Link href="/medici">Équipe</Link><Link href="/clinica">La struttura</Link><Link href="/diagnostica">Diagnostica</Link><Link href="/prevenzione">Prevenzione</Link></div>
-      <div className="footer-col"><strong>Informazioni</strong><Link href="/contatti">Contatti</Link><Link href="/contatti">Orari e sedi</Link><Link href="/faq">Domande frequenti</Link><Link href="/area-paziente">Area paziente</Link></div>
-      <div className="footer-col footer-contact"><strong>Contatti</strong><span><MapPin/>Via Giovanni Battista Pirelli 24<br/>20124 Milano (MI)</span><a href="tel:+390212345678">+39 02 1234 5678</a><a href="mailto:info@nexmedical.it">info@nexmedical.it</a></div></div>
-      <div className="footer-bottom"><span>© 2026 NEX Medical Institute. Tutti i diritti riservati.</span><div><Link href="/privacy">Privacy</Link><Link href="/cookie">Cookie</Link><Link href="/note-legali">Note legali</Link></div></div>
-    </footer>
+    <SiteFooter/>
   </main>;
 }
